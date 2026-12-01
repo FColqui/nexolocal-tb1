@@ -1,5 +1,5 @@
 streamlit>=1.30
 pandas
 scikit-learn==1.9.1
-lightgbm
+lightgbm==4.7.0
 joblib
