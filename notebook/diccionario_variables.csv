@@ -1,0 +1,31 @@
+﻿variable,rol,tipo,descripcion,origen_transformacion,disponible_al_comprar
+order_id,Identificador,Identificador,Id del pedido (unidad de análisis),orders.order_id,No aplica
+order_purchase_timestamp,Fecha de compra (ordena el split),Fecha-hora,Momento de la compra; ordena el split temporal,orders,No aplica
+particion,Control (split),Control,'train' (compras anteriores al corte) o 'test',Corte temporal en 2018-05-26 16:17:25,No aplica
+Entrega_a_tiempo,Target,Target (0/1),1 = entregado en o antes de la fecha estimada; 0 = entregado tarde,delivered con fecha de entrega vs order_estimated_delivery_date,No aplica
+distancia_km,Feature,Numérica,Distancia Haversine cliente - vendedor del ítem principal,Coordenadas por prefijo postal (sin puntos fuera de Brasil); imputada con mediana del par de estados (train),Sí
+distancia_imputada,Feature,Binaria,1 si distancia_km fue imputada,Indicador de imputación,Sí
+mismo_estado,Feature,Binaria,"1 si cliente y vendedor están en el mismo estado (frontera administrativa, no cercanía)",customer_state == seller_state,Sí
+categoria_freq,Feature,Numérica [0-1],Frecuencia relativa de la categoría del ítem principal,Aprendida solo en train; 0 si no vista,Sí
+customer_state_freq,Feature,Numérica [0-1],Frecuencia relativa del estado del cliente,Aprendida solo en train,Sí
+seller_state_freq,Feature,Numérica [0-1],Frecuencia relativa del estado del vendedor,Aprendida solo en train,Sí
+Zona_Categoria_freq,Feature,Numérica [0-1],Frecuencia relativa de la combinación estado del cliente + categoría,Aprendida solo en train; 0 si no vista,Sí
+pago_boleto,Feature,Binaria,Método principal de pago = boleto,One-hot de payment_type,Sí
+pago_credit_card,Feature,Binaria,Método principal de pago = tarjeta de crédito,One-hot de payment_type,Sí
+pago_debit_card,Feature,Binaria,Método principal de pago = tarjeta de débito,One-hot de payment_type,Sí
+pago_no_registrado,Feature,Binaria,Sin pago registrado o tipo no definido,One-hot de payment_type,Sí
+pago_voucher,Feature,Binaria,Método principal de pago = voucher,One-hot de payment_type,Sí
+pago_total,Feature,Numérica,Suma de pagos del pedido,Suma en payments; 0 si no hay registro,Sí
+n_cuotas_max,Feature,Numérica,Máximo de cuotas del pedido,Máximo en payments; mínimo 1,Sí
+mes_compra,Feature,Numérica,Mes de la compra (1-12),Derivada de la fecha de compra,Sí
+dia_semana_compra,Feature,Numérica,Día de la semana (0 = lunes),Derivada de la fecha de compra,Sí
+n_items,Feature,Numérica,Número de unidades (filas de ítem) del pedido,Conteo en items,Sí
+n_sellers,Feature,Numérica,Vendedores distintos en el pedido,Conteo distinto en items,Sí
+precio_total,Feature,Numérica,Suma de precios de los ítems,Suma en items; winsorizada p1-p99 (train),Sí
+flete_total,Feature,Numérica,Suma del flete de los ítems,Suma en items; winsorizada p1-p99 (train),Sí
+dias_estimados,Feature,Numérica,Días entre compra y fecha estimada de entrega,Fecha estimada - fecha de compra (se conoce al comprar),Sí
+peso_total_g,Feature,Numérica,Peso total del pedido (g),Suma de productos; NaN si algún ítem sin dato; winsorizada,Sí
+volumen_total_cm3,Feature,Numérica,Volumen total del pedido (cm3),Suma de productos; winsorizada,Sí
+customer_state,Auxiliar,Auxiliar,"Estado del cliente (para análisis, no es feature)",customers,Sí
+seller_state,Auxiliar,Auxiliar,"Estado del vendedor (para análisis, no es feature)",sellers,Sí
+categoria,Auxiliar,Auxiliar,"Categoría del ítem principal en inglés (para análisis, no es feature)",products + traducción,Sí
